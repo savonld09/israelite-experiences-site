@@ -1,0 +1,40 @@
+:root {
+    --ink: #14161B;
+    --parchment: #F4EFE6;
+    --blue: #2453A6;
+    --blue-light: #4F7FD6;
+    --fringe: #B8945A;
+    --muted: #A9A49A;
+}
+body {
+    background: var(--ink);
+    color: var(--parchment);
+    font-family: 'Inter', sans-serif;
+    margin: 0;
+    line-height: 1.6;
+}
+h1, h2, h3, h4 {
+    font-family: 'Zilla Slab', serif;
+}
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+a {
+    color: var(--blue-light);
+}
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 24px;
+}
+header img {
+    width: 48px;
+}
+main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
