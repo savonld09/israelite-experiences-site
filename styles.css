@@ -38,3 +38,32 @@ main {
     margin: 0 auto;
     padding: 0 24px;
 }
+figcaption {
+    font-size: 0.9rem;
+    color: var(--muted);
+}
+nav {
+    display: flex;
+    gap: 20px;
+}
+nav a {
+    text-decoration: none;
+}
+.shots {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+}
+.btn {
+    background: var(--blue);
+    color: var(--parchment);
+    text-decoration: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    display: inline-block;
+}
+footer {
+    padding: 24px 24px;
+    text-align: center;
+    color: var(--muted);
+}
