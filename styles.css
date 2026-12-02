@@ -76,14 +76,34 @@ footer {
   grid-template-columns: 1fr 1fr;
   gap: 24px;
 }
-.services article {
+.services article, #work article{
   background: #1d2028;
   padding: 24px 24px;
   border-radius: 8px;
-  border: 1px var(--muted);
+  border: 1px solid var(--muted);
 }
 
 .price {
     color: var(--fringe);
     font-weight: 600;
+}
+
+.accent {
+    color: var(--fringe);
+}
+
+#hero {
+    background: radial-gradient(circle at top left, rgba(184, 148, 90, 0.4), transparent 60%);
+    padding: 48px 24px;
+}
+
+.btn-primary {
+    background: var(--fringe);
+    color: var(--ink);
+    box-shadow: 0 0 24px rgba(184, 148, 90, 0.4);
+     transition: transform 0.2s;
+}
+
+.btn:hover {
+    transform: translateY(-2px);  
 }
