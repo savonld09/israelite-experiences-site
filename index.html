@@ -3,16 +3,25 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Zilla+Slab:wght@700&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="styles.css" />
+    <link rel="icon" href="assets/img/ie-icon.webp">
     <title>Israelite Experiences | Websites & Web Apps</title>
+    <meta name="description" content="Israelite Experiences builds fast, mobile-friendly websites and web apps for small businesses and ministries. See my work, services and pricing.">
   </head>
   <body>
     <header>
-      <img src="assets/img/ie-icon.png" alt="Israelite Experiences logo" />
+      <img 
+        src="assets/img/ie-icon.webp" 
+        alt="Israelite Experiences logo"
+        width="128"
+        height="1023" 
+        />
       <nav>
         <a href="#work">Work</a>
         <a href="#services">Services</a>
@@ -70,15 +79,21 @@
           <div class="shots">
             <figure>
               <img
-                src="assets/img/tr-home.png"
+                src="assets/img/tr-home.webp"
                 alt="Tribes Radio home screen showing 5 stations"
+                loading="lazy"
+                width="600"
+                height="1203"
               />
               <figcaption>The home screen with all 5 stations</figcaption>
             </figure>
             <figure>
               <img
-                src="assets/img/tr-now-playing.png"
+                src="assets/img/tr-now-playing.webp"
                 alt="Tribes Radio station screen showing a live station"
+                loading="lazy"
+                width="600"
+                height="1203"
               />
               <figcaption>A live station playing</figcaption>
             </figure>
@@ -131,9 +146,42 @@
       </section>
       <section id="about">
         <h2>About</h2>
+        <p>
+            Before I wrote code, I built airplane parts. For two years at Epic Aircraft I read blueprints and trimmed parts to exact tolerances, where close enough was never good enough. That work taught me to follow a spec to the letter and to check my own work first.
+        </p>
+        <p>
+            Radio taught me the rest. For two years I hosted Realize Real Lies on WBR, a show about African American Israelite heritage and how to apply the Torah to everyday life. Behind the mic I learned to explain things clearly and to serve the people listening.
+        </p>
+        <p>
+            Israelite Experiences is where those two come together. I build apps for the Nation, starting with Tribes Radio: five live stations of Hebrew Israelite music. I built it myself, from sign-in and subscriptions to the streaming server, and I test it the way I was trained. Every bug gets written down, and every fix gets checked again.
+        </p>
+        <p>
+            I'm growing toward full stack development through the Meta Front-End Developer certificate and Computer Information Systems at Central Oregon Community College, and more apps for our people are on the way. If your small business or ministry needs a website or web app, I'd be glad to talk.
+        </p>
+        <p class="signoff">
+            Shalawam,
+            <br>
+            Chaama Ahla Ahtazal, Founder, Israelite Experiences
+        </p>
       </section>
       <section id="contact">
         <h2>Contact</h2>
+        <form action="https://formspree.io/f/xpprardo" method="POST">
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" required>
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" required>
+            <label for="project">Project type</label>
+            <select id="project" name="project">
+                <option>Simple website</option>
+                <option>Larger website</option>
+                <option>Web app</option>
+                <option>Upkeep</option>
+            </select>    
+            <label for="message">Message</label>
+            <textarea id="message" name="message" required></textarea>
+            <button type="submit" class="btn btn-primary">Send</button>
+        </form>
       </section>
     </main>
     <footer>© 2026 Israelite Experiences</footer>
