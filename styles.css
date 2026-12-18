@@ -76,10 +76,17 @@ footer {
 }
 
 .services {
-    display: grid;
+  display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 24px;
 }
+
+.care {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(SMALLEST, 1fr));
+  gap: 24px;
+}
+
 .services article, #work article{
   background: #1d2028;
   padding: 24px 24px;
