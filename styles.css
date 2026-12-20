@@ -184,7 +184,7 @@ form button {
   margin: 6px;
 }
 
-.menu-toggle:focus-visible {
+.menu-toggle:focus-visible, .theme-toggle:focus-visible {
   outline: 2px solid var(--gold);
   outline-offset: 3px;
 }
@@ -196,6 +196,19 @@ form button {
 
 .no-js .menu-toggle {
   display: none;
+}
+
+.theme-toggle {
+  min-width: 44px;
+  min-height: 44px;
+  background: transparent;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  border-radius: 6px;
+  padding: 0.5rem 1rem;
+  font: inherit;
+  cursor: pointer;
+  margin: 6px;
 }
 
 @media (max-width: 600px) {
