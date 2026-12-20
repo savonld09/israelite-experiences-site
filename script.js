@@ -15,5 +15,11 @@ function initMenu() {
     nav.addEventListener('click', (event) =>{
         if (event.target.closest('a')) closeMenu();
     });
+    document.addEventListener('keydown', (event) =>{
+        if (event.key !== 'Escape') return;
+        if (button.getAttribute('aria-expanded') !== 'true') return;
+        closeMenu();
+        button.focus();
+    });
 }
 initMenu();
