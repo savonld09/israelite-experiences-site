@@ -6,7 +6,19 @@
   --fringe: #b8945a;
   --muted: #a9a49a;
   --gold: #E3B34A;
+  --surface: #1d2028;
 }
+
+[data-theme='light'] {
+  --ink: #f4efe6;
+  --parchment: #14161b;
+  --surface: #ebe4d7;
+  --blue-light: #2453a6;
+  --fringe: #8a6a35;
+  --muted: #6b665e;
+  --gold: #a37a1f;
+}
+
 body {
   background: var(--ink);
   color: var(--parchment);
@@ -14,50 +26,58 @@ body {
   margin: 0;
   line-height: 1.6;
 }
-h1,
-h2,
-h3,
-h4 {
+
+h1, h2, h3, h4 {
   font-family: "Zilla Slab", serif;
 }
+
 img {
   max-width: 100%;
   height: auto;
   display: block;
 }
+
 a {
   color: var(--blue-light);
 }
+
 header {
   display: flex;
   justify-content: space-between;
   align-items: center;
   padding: 16px 24px;
 }
+
 header img {
   width: 48px;
 }
+
 main {
   max-width: 1100px;
   margin: 0 auto;
   padding: 0 24px;
 }
+
 figcaption {
   font-size: 0.9rem;
   color: var(--muted);
 }
+
 nav {
   display: flex;
   gap: 20px;
 }
+
 nav a {
   text-decoration: none;
 }
+
 .shots {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 24px;
 }
+
 .btn {
   background: var(--blue);
   color: var(--parchment);
@@ -70,6 +90,7 @@ nav a {
   cursor: pointer;
   font: inherit;
 }
+
 footer {
   padding: 24px 24px;
   text-align: center;
@@ -89,7 +110,7 @@ footer {
 }
 
 .services article, #work article{
-  background: #1d2028;
+  background: var(--surface);
   padding: 24px 24px;
   border-radius: 8px;
   border: 1px solid var(--muted);
@@ -133,7 +154,7 @@ form {
 }
 
 input, select, textarea {
-    background: #1d2028;
+    background: var(--surface);
     color: var(--parchment);
     border: 1px solid var(--muted);
     border-radius: 8px;
