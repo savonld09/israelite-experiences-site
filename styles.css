@@ -5,6 +5,7 @@
   --blue-light: #4f7fd6;
   --fringe: #b8945a;
   --muted: #a9a49a;
+  --gold: #E3B34A;
 }
 body {
   background: var(--ink);
@@ -83,7 +84,7 @@ footer {
 
 .care {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(SMALLEST, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
   gap: 24px;
 }
 
@@ -148,6 +149,34 @@ form button {
     align-self: flex-start;
 }
 
+.menu-toggle {
+  display: none;
+  min-width: 44px;
+  min-height: 44px;
+  background: transparent;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  border-radius: 6px;
+  padding: 0.5rem 1rem;
+  font: inherit;
+  cursor: pointer;
+  margin: 6px;
+}
+
+.menu-toggle:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+.menu-toggle[aria-expanded="true"] {
+  background-color: var(--gold);
+  color: var(--ink);
+}
+
+.no-js .menu-toggle {
+  display: none;
+}
+
 @media (max-width: 600px) {
   .shots {
     grid-template-columns: 1fr;
@@ -158,5 +187,38 @@ form button {
   .shots img {
     max-width: 260px;
     margin: 0 auto;
+  }
+  .js nav {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    background: var(--ink);
+    padding: 16px 24px;
+    z-index: 10;
+    border-bottom: 1px solid var(--muted);
+  }
+
+/* Shown when the .open class is added */
+  .js nav.open {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+  .menu-toggle {
+    display: flex;
+    flex-shrink: 0;
+    justify-content: center;
+    align-items: center;
+  }
+
+  header {
+    position: relative;
   }
 }
