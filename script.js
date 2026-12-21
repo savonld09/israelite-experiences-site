@@ -43,3 +43,51 @@ function initTheme() {
     });
 }
 initTheme();
+
+// Contact form validation //
+const form = document.querySelector('#contact-form');
+if (form) {
+    form.noValidate = true;
+    form.addEventListener('submit', function (event) {
+        const data = Object.fromEntries(new FormData(form));
+        const name = data.name.trim();
+        const email = data.email.trim();
+        const message = data.message.trim();
+        const errors = {};
+        if (name === '') {
+            errors.name = 'Please enter your name.';
+        }
+        if (email === '') {
+            errors.email = 'Please enter your email.';
+        } else if (!/^\S+@\S+\.\S+$/.test(email)) {
+            errors.email = 'Please enter your full email, like you@example.com.';
+        }
+        if (message.length < 10) {
+            errors.message = 'Please write at least 10 characters.';
+        }
+        const fields = ['name', 'email', 'message'];
+        fields.forEach(function (field) {
+            const input =document.querySelector('#' + field);
+            const errorBox = document.querySelector('#' + field + '-error');
+            if (errors[field]) {
+                errorBox.textContent = errors[field];
+                input.setAttribute('aria-invalid', 'true');
+            } else {
+                errorBox.textContent = '';
+                input.removeAttribute('aria-invalid');
+            }
+        });
+        if (Object.keys(errors).length > 0) {
+            event.preventDefault();
+            document.querySelector('#' + Object.keys(errors)[0]).focus();
+        }
+    });
+    form.addEventListener('input', function (event) {
+        const field = event.target;
+        const errorBox = document.querySelector('#' + field.id + '-error');
+        if (errorBox && field.getAttribute('aria-invalid') === 'true') {
+            errorBox.textContent = '';
+            field.removeAttribute('aria-invalid');
+        }
+    });
+}
