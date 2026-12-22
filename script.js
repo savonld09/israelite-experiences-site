@@ -46,9 +46,12 @@ initTheme();
 
 // Contact form validation //
 const form = document.querySelector('#contact-form');
+const statusBox = document.querySelector('#form-status');
 if (form) {
     form.noValidate = true;
-    form.addEventListener('submit', function (event) {
+    const sendButton = form.querySelector('button[type="submit"]');
+    form.addEventListener('submit', async function (event) {
+        event.preventDefault();
         const data = Object.fromEntries(new FormData(form));
         const name = data.name.trim();
         const email = data.email.trim();
@@ -78,16 +81,37 @@ if (form) {
             }
         });
         if (Object.keys(errors).length > 0) {
-            event.preventDefault();
             document.querySelector('#' + Object.keys(errors)[0]).focus();
+            return;
         }
-    });
-    form.addEventListener('input', function (event) {
-        const field = event.target;
-        const errorBox = document.querySelector('#' + field.id + '-error');
-        if (errorBox && field.getAttribute('aria-invalid') === 'true') {
-            errorBox.textContent = '';
-            field.removeAttribute('aria-invalid');
+        const formData = new FormData(form);
+        sendButton.disabled = true;
+        statusBox.textContent = 'Sending...';
+        try {
+            const response = await fetch(form.action, { 
+                method: 'POST', body: formData, headers: {
+                    Accept: 'application/json'
+                }
+            });
+            if (response.ok) {
+                statusBox.textContent = 'Thank you';
+                form.reset();
+            } else {
+                statusBox.textContent = 'Something went wrong, please try again';
+            }
+        } catch (error) {
+            statusBox.textContent = "Couldn't connect. Check your internet connection and try again.";
         }
+        finally {
+            sendButton.disabled = false;
+        }
+        });
+        form.addEventListener('input', function (event) {
+            const field = event.target;
+            const errorBox = document.querySelector('#' + field.id + '-error');
+            if (errorBox && field.getAttribute('aria-invalid') === 'true') {
+                errorBox.textContent = '';
+                field.removeAttribute('aria-invalid');
+            }
     });
 }
