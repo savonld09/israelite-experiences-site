@@ -70,7 +70,7 @@ if (form) {
         }
         const fields = ['name', 'email', 'message'];
         fields.forEach(function (field) {
-            const input =document.querySelector('#' + field);
+            const input = document.querySelector('#' + field);
             const errorBox = document.querySelector('#' + field + '-error');
             if (errors[field]) {
                 errorBox.textContent = errors[field];
@@ -94,7 +94,7 @@ if (form) {
                 }
             });
             if (response.ok) {
-                statusBox.textContent = 'Thank you';
+                statusBox.textContent = "Thanks, your message was sent. I'll reply soon.";
                 form.reset();
             } else {
                 statusBox.textContent = 'Something went wrong, please try again';
@@ -105,13 +105,13 @@ if (form) {
         finally {
             sendButton.disabled = false;
         }
-        });
-        form.addEventListener('input', function (event) {
-            const field = event.target;
-            const errorBox = document.querySelector('#' + field.id + '-error');
-            if (errorBox && field.getAttribute('aria-invalid') === 'true') {
-                errorBox.textContent = '';
-                field.removeAttribute('aria-invalid');
-            }
+    });
+    form.addEventListener('input', function (event) {
+        const field = event.target;
+        const errorBox = document.querySelector('#' + field.id + '-error');
+        if (errorBox && field.getAttribute('aria-invalid') === 'true') {
+            errorBox.textContent = '';
+            field.removeAttribute('aria-invalid');
+        }
     });
 }
