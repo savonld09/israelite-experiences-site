@@ -49,7 +49,14 @@ function initMenu() {
     }
     window.addEventListener("resize", debounce(closeMenuIfWide, 200));
 }
+
+function initYear() {
+    const yearSpot = document.querySelector('#footer-year');
+    if (!yearSpot) return;
+    yearSpot.textContent = new Date().getFullYear();
+}
 initMenu();
+initYear();
     
 function initTheme() {
     const button = document.querySelector('button.theme-toggle');
