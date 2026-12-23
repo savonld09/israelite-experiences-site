@@ -1,5 +1,25 @@
 // Replaces 'no-js' with 'js' if 'no-js' exists
 document.documentElement.classList.replace('no-js', 'js');
+function once(fn) {
+    let hasRun = false;
+    return function (...args) {
+        if (hasRun === true) return;
+            hasRun = true;
+        return fn(...args); 
+    };
+    
+}
+
+function debounce(fn, waitMs) {
+    let timerId;
+    return function (...args) {
+        clearTimeout(timerId);
+        timerId = setTimeout(() => {
+            fn(...args);
+        }, waitMs);
+    };
+}
+
 function initMenu() {
     const button = document.querySelector('button.menu-toggle');
     const nav = document.querySelector('#site-nav');
@@ -21,6 +41,13 @@ function initMenu() {
         closeMenu();
         button.focus();
     });
+    function closeMenuIfWide() {
+        if (window.innerWidth > 600) {
+            if (button.getAttribute('aria-expanded') !== 'true') return;
+            closeMenu();
+        }
+    }
+    window.addEventListener("resize", debounce(closeMenuIfWide, 200));
 }
 initMenu();
     
