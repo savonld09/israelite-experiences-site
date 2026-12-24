@@ -1,5 +1,56 @@
 // Replaces 'no-js' with 'js' if 'no-js' exists
 document.documentElement.classList.replace('no-js', 'js');
+const serviceList = [
+    { title:'Starter Site', description:'A fast, mobile-friendly site of up to 5 pages for a business or ministry.', price:'$1,200', group:'service' },
+    { title:'Business Site', description:'A fast, mobile-friendly site of up to 10 pages, with a gallery, menu or blog.', price:'$2,500', group:'service' },
+    { title:'Booking or Ordering App', description:'An app for bookings or orders, in English and Spanish, with an owner dashboard and notifications.', price:'$4,500', group:'service' },
+    { title:'Custom App', description:'A full app built around your business, with accounts, payments and several features, like Tribes Radio. Exact quote in 48 hours.', price:'From $6000', group:'service' },
+    { title:'Site Care', description:'Hosting, backups, security, bug fixes, 1 hour of changes.', price:'$79/month', group:'care' },
+    { title:'Site Care Plus', description:'2.5 hours of changes, monthly speed and Google check.', price:'$149/month', group:'care' },
+    { title:'App Care', description:'3 hours of changes, same-day response, monthly report.', price:'$249/month', group:'care' },
+] 
+
+function buildCards(list, box, headingTag) {
+    list.forEach((service) => {
+        const card = document.createElement('article')
+        const heading = document.createElement(headingTag)
+        heading.textContent = service.title;  
+        const description = document.createElement('p')
+        description.textContent = service.description;
+        const price = document.createElement('p')
+        price.textContent = service.price ?? 'Contact for a quote';
+        price.className = 'price';
+        card.append(heading, description, price);
+        box.append(card);
+    });
+}
+
+function initServices() {
+    const servicesBox = document.getElementById('services-list');
+    const careBox = document.getElementById('care-list');
+    if (!servicesBox || !careBox) return;
+    servicesBox.replaceChildren();
+    careBox.replaceChildren();
+    const servicesOnly = serviceList.filter((service) => service.group === 'service');
+    const careOnly = serviceList.filter((care) => care.group === 'care');
+    buildCards(servicesOnly, servicesBox, 'h3');
+    buildCards(careOnly, careBox, 'h4');
+ }
+
+ function initProjectTypes () {
+    const projectSelect = document.getElementById('project');
+    if (!projectSelect) return;
+    const servicesOnly = serviceList.filter((service) => service.group === 'service');
+    const serviceNames = servicesOnly.map((service) => service.title);
+    const allNames = [...serviceNames, 'Monthly Care', 'Not sure yet'];
+    projectSelect.replaceChildren();
+    allNames.forEach((name) =>{
+        const option = document.createElement('option');
+        option.textContent = name;
+        projectSelect.append(option);
+    });
+ }
+
 function once(fn) {
     let hasRun = false;
     return function (...args) {
@@ -57,6 +108,8 @@ function initYear() {
 }
 initMenu();
 initYear();
+initServices();
+initProjectTypes();
     
 function initTheme() {
     const button = document.querySelector('button.theme-toggle');
