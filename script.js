@@ -3,7 +3,7 @@ document.documentElement.classList.replace('no-js', 'js');
 const serviceList = [
     { title:'Starter Site', description:'A fast, mobile-friendly site of up to 5 pages for a business or ministry.', price:'$1,200', group:'service' },
     { title:'Business Site', description:'A fast, mobile-friendly site of up to 10 pages, with a gallery, menu or blog.', price:'$2,500', group:'service' },
-    { title:'Booking or Ordering App', description:'An app for bookings or orders, in English and Spanish, with an owner dashboard and notifications.', price:'$4,500', group:'service' },
+    { title:'Booking or Ordering App', description:'An app for bookings or orders, in English and Spanish, with an owner dashboard and notifications, Customers can pay online by card through Stripe or Square, or pay at pickup, and your dashboard shows which orders are paid.', price:'$4,500', group:'service' },
     { title:'Custom App', description:'A full app built around your business, with accounts, payments and several features, like Tribes Radio. Exact quote in 48 hours.', price:'From $6000', group:'service' },
     { title:'Site Care', description:'Hosting, backups, security, bug fixes, 1 hour of changes.', price:'$79/month', group:'care' },
     { title:'Site Care Plus', description:'2.5 hours of changes, monthly speed and Google check.', price:'$149/month', group:'care' },
@@ -106,10 +106,31 @@ function initYear() {
     if (!yearSpot) return;
     yearSpot.textContent = new Date().getFullYear();
 }
+
+function initNavHighlight() {
+    const navLinks = document.querySelectorAll('#site-nav a');
+    const pageSections = document.querySelectorAll('main section[id]');
+    if (!('IntersectionObserver' in window)) return;
+    const sectionWatcher = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+            navLinks.forEach(function (link)
+        {
+            link.classList.toggle('is-active',link.getAttribute('href') === '#' + entry.target.id);
+        });
+        }
+    });
+}, { rootMargin: '-50% 0px -50% 0px' });
+    pageSections.forEach(function (section) {
+        sectionWatcher.observe(section); 
+    });
+}
+
 initMenu();
 initYear();
 initServices();
 initProjectTypes();
+initNavHighlight();
     
 function initTheme() {
     const button = document.querySelector('button.theme-toggle');

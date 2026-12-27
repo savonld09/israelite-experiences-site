@@ -47,11 +47,15 @@ header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 16px 24px;
+  padding: 6px 24px;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--ink);
 }
 
 header img {
-  width: 48px;
+  width: 40px;
 }
 
 main {
@@ -210,7 +214,7 @@ form button {
   padding: 0.5rem 1rem;
   font: inherit;
   cursor: pointer;
-  margin: 6px;
+  margin: 0;
 }
 
 @media (max-width: 600px) {
@@ -267,4 +271,9 @@ form button {
 
 [aria-invalid="true"] {
   border-color: var(--error-color);
+}
+
+#site-nav a.is-active {
+  text-decoration: underline;
+  color: var(--fringe);
 }
