@@ -141,7 +141,7 @@ function initTheme() {
     function applyTheme(name) {
         document.documentElement.setAttribute('data-theme', name);
         button.setAttribute('aria-pressed', name === 'light');
-        button.textContent = name === 'light' ? 'Dark mode' : 'Light mode'; 
+        //button.textContent = name === 'light' ? 'Dark mode' : 'Light mode'; 
     }
     applyTheme(theme);
     button.addEventListener('click', () => {

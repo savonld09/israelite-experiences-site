@@ -277,3 +277,9 @@ form button {
   text-decoration: underline;
   color: var(--fringe);
 }
+
+.label-for-light { display: none; }
+/* [data-theme='light'] .label-for-light */
+{ display: inline; }
+[data-theme='light'] .label-for-dark
+{ display: none; }
