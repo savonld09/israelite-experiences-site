@@ -49,16 +49,6 @@ function initServices() {
     });
  }
 
-function once(fn) {
-    let hasRun = false;
-    return function (...args) {
-        if (hasRun === true) return;
-            hasRun = true;
-        return fn(...args); 
-    };
-    
-}
-
 function debounce(fn, waitMs) {
     let timerId;
     return function (...args) {

@@ -298,3 +298,7 @@ form button {
 .work article:first-child {
   grid-column: 1 / -1;
 }
+
+html {
+  scroll-padding-top: 80px;
+}
