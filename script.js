@@ -193,9 +193,9 @@ if (form) {
         const formData = new FormData(form);
         sendButton.disabled = true;
         statusBox.textContent = 'Sending...';
+        const sendController = new AbortController();
+        const sendTimer = setTimeout(() => sendController.abort(), 10000);
         try {
-            const sendController = new AbortController();
-            const sendTimer = setTimeout(() => sendController.abort(), 10000);
             const response = await fetch(form.action, { 
                 signal: sendController.signal,
                 method: 'POST', body: formData, headers: {
