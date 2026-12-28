@@ -80,7 +80,7 @@ nav a {
 
 .shots {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1fr;
   gap: 24px;
 }
 
@@ -105,7 +105,7 @@ footer {
 
 .services {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1fr;
   gap: 24px;
 }
 
@@ -218,12 +218,6 @@ form button {
 }
 
 @media (max-width: 600px) {
-  .shots {
-    grid-template-columns: 1fr;
-  }
-  .services {
-    grid-template-columns: 1fr;
-  }
   .shots img {
     max-width: 260px;
     margin: 0 auto;
@@ -284,4 +278,13 @@ form button {
 
 [data-theme='light'] .label-for-dark { 
   display: none; 
+}
+
+@media  (min-width: 601px) {
+  .shots {
+    grid-template-columns: 1fr 1fr;
+  }
+  .services {
+    grid-template-columns: 1fr 1fr;
+  }
 }
