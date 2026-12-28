@@ -194,7 +194,10 @@ if (form) {
         sendButton.disabled = true;
         statusBox.textContent = 'Sending...';
         try {
+            const sendController = new AbortController();
+            const sendTimer = setTimeout(() => sendController.abort(), 10000);
             const response = await fetch(form.action, { 
+                signal: sendController.signal,
                 method: 'POST', body: formData, headers: {
                     Accept: 'application/json'
                 }
@@ -206,10 +209,15 @@ if (form) {
                 statusBox.textContent = 'Something went wrong, please try again';
             }
         } catch (error) {
+            if (error.name === 'AbortError') {
+                statusBox.textContent = 'This is taking too long. Please try again.';
+            } else {
             statusBox.textContent = "Couldn't connect. Check your internet connection and try again.";
+            }
         }
         finally {
             sendButton.disabled = false;
+            clearTimeout(sendTimer);
         }
     });
     form.addEventListener('input', function (event) {
