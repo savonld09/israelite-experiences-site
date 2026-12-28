@@ -288,3 +288,13 @@ form button {
     grid-template-columns: 1fr 1fr;
   }
 }
+
+.work {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 24px;
+}
+
+.work article:first-child {
+  grid-column: 1 / -1;
+}
