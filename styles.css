@@ -84,6 +84,11 @@ nav a {
   gap: 24px;
 }
 
+.shots figure {
+  margin: 0;
+  text-align: center;
+}
+
 .btn {
   background: var(--blue);
   color: var(--parchment);
@@ -291,12 +296,31 @@ form button {
 
 .work {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  grid-template-columns: minmax(0, 1fr);
   gap: 24px;
 }
 
 .work article:first-child {
   grid-column: 1 / -1;
+}
+
+@media (min-width: 601px) {
+  .work {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.care  article:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
+@media (min-width: 900px) {
+  .care {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+  .care article:last-child:nth-child(odd) {
+    grid-column: auto;
+  }
 }
 
 html {
