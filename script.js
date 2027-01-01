@@ -125,6 +125,24 @@ initYear();
 initServices();
 initProjectTypes();
 initNavHighlight();
+
+function initReveal() {
+    const parts = document.querySelectorAll('.project > *:not(h3)');
+    if (!parts.length || ! ('IntersectionObserver' in window)) return;
+    const revealWatcher = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+           entry.target.classList.toggle('is-visible', entry.isIntersecting);
+        });
+    }, {
+        threshold: 0.15
+    });
+    parts.forEach(function (part) {
+        part.classList.add('reveal');
+        revealWatcher.observe(part);
+    });
+}
+
+initReveal();
     
 function initTheme() {
     const button = document.querySelector('button.theme-toggle');

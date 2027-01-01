@@ -1,0 +1,127 @@
+<!doctype html>
+<html class="no-js" lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Zilla+Slab:wght@700&display=optional"
+      rel="stylesheet"
+    />
+    <script>
+      // Replaces 'no-js' with 'js' if 'no-js' exists
+      document.documentElement.classList.replace('no-js', 'js');
+      try {
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme) document.documentElement.setAttribute('data-theme', savedTheme);
+      } catch (error) {}
+    </script>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="icon" href="assets/img/ie-icon.webp">
+    <title>Tribes Radio | Israelite Experiences</title>
+    <meta name="description" content="Tribes Radio, a 24/7 subscription radio app for Hebrew Israelite music, built by Israelite Experiences.">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "Israelite Experiences",
+      "url": "https://israeliteexperiences.com",
+      "logo": "https://israeliteexperiences.com/assets/img/ie-icon.webp",
+      "description": "Israelite Experiences builds apps and web projects, including Tribes Radio, a subscription music-streaming app for Hebrew Israelite artists.",
+      "foundingDate": "2026-11-09",
+      "email": "israeliteexperiences@outlook.com",
+      "sameAs": [
+      "https://github.com/savonld09",
+      "https://www.linkedin.com/company/israelite-experiences",
+      "https://facebook.com/israeliteexperiences",
+      "https://instagram.com/israeliteexperiences"
+    ]
+    }
+    </script>
+  </head>
+  <body>
+    <header>
+      <a href="index.html" class="logo-link" aria-label="Back to home">
+      <img 
+        src="assets/img/ie-icon.webp" 
+        alt="Israelite Experiences logo"
+        width="128"
+        height="128" 
+        />
+        </a>
+        <button type="button" class="theme-toggle" aria-pressed="false">
+          <span class="label-for-dark">Light mode</span>
+          <span class="label-for-light">Dark mode</span>
+        </button>
+        <button class="menu-toggle" aria-expanded="false" aria-controls="site-nav" type="button">Menu</button>
+      <nav id="site-nav">
+        <a href="index.html#work">← Back to all work</a>
+      </nav>
+    </header>
+    <main>
+      <article class="project">
+          <h3>Tribes Radio</h3>
+          <p>
+            A 24/7 subscription radio app for Hebrew Israelite music. 5 live
+            stations, installable on any phone, launching soon.
+          </p>
+          <h4>The problem</h4>
+          <p>
+            Israelite artists had no single place where listeners could hear
+            their music around the clock.
+          </p>
+          <h4>What I built</h4>
+          <ul>
+            <li>Accounts with passwordless email sign-in</li>
+            <li>$5/month subscriptions with a free Gospel station</li>
+            <li>
+              A server-side stream gate so only subscribers can listen, with one
+              stream per account
+            </li>
+            <li>
+              An installable app that works offline and reconnects on its own
+            </li>
+          </ul>
+          <p>
+            Tech: HTML · CSS · JavaScript · Supabase · Stripe · Cloudflare
+            Workers · AzuraCast · DigitalOcean
+          </p>
+          <h4>Results</h4>
+          <ul>
+            <li>Lighthouse score of 100</li>
+            <li>A 49-case test plan, all passing</li>
+            <li>Bugs tracked and closed in Jira</li>
+          </ul>
+          <div class="shots">
+            <figure>
+              <img
+                src="assets/img/tr-home.webp"
+                alt="Tribes Radio home screen showing 5 stations"
+                loading="lazy"
+                width="600"
+                height="1203"
+              />
+              <figcaption>The home screen with all 5 stations</figcaption>
+            </figure>
+            <figure>
+              <img
+                src="assets/img/tr-now-playing.webp"
+                alt="Tribes Radio station screen showing a live station"
+                loading="lazy"
+                width="600"
+                height="1203"
+              />
+              <figcaption>A live station playing</figcaption>
+            </figure>
+          </div>
+          <div class="project-links">
+          <a href="https://tribesradio.com/app/" class="btn btn-primary">Live app</a>
+          <a href="https://github.com/savonld09/Tribes-Radio" class="btn">Code on GitHub</a>
+          </div>
+            </article>
+    </main>
+    <footer>© <span id="footer-year">2026</span> Israelite Experiences</footer>
+    <script src="script.js" defer></script>
+  </body>
+</html>
