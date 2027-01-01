@@ -316,7 +316,7 @@ form button {
 
 @media (min-width: 900px) {
   .care {
-    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
   }
   .care article:last-child:nth-child(odd) {
     grid-column: auto;
@@ -325,4 +325,8 @@ form button {
 
 html {
   scroll-padding-top: 80px;
+}
+
+.services article h4 {
+  font-size: 1.3rem;
 }

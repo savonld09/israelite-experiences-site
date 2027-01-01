@@ -6,6 +6,9 @@ const serviceList = [
     { title:'Site Care', description:'Hosting, backups, security, bug fixes, 1 hour of changes.', price:'$79/month', group:'care' },
     { title:'Site Care Plus', description:'2.5 hours of changes, monthly speed and Google check.', price:'$149/month', group:'care' },
     { title:'App Care', description:'3 hours of changes, same-day response, monthly report.', price:'$249/month', group:'care' },
+    { title:'App Hosting Only', description:'Keeps your app online with hosting, database and daily backups. Changes and fixes $75/hour.', price:'$49/month', group:'care' },
+    { title:'Local Growth', description:'Facebook and Instagram with 8 posts a month, a weekly Google profile post, review replies drafted, and a 1-page monthly report.', price:'$199/month', group:'marketing' },
+        { title:'Local Growth Plus', description:'3 platforms with 12 posts and 4 short videos a month, one small ad with your ad money, review-request cards, and a 20-minute monthly check-in.', price:'$399/month', group:'marketing' },
 ]; 
 
 function buildCards(list, box, headingTag) {
@@ -26,13 +29,16 @@ function buildCards(list, box, headingTag) {
 function initServices() {
     const servicesBox = document.getElementById('services-list');
     const careBox = document.getElementById('care-list');
+    const marketingBox = document.getElementById('marketing-list');
     if (!servicesBox || !careBox) return;
     servicesBox.replaceChildren();
     careBox.replaceChildren();
     const servicesOnly = serviceList.filter((service) => service.group === 'service');
     const careOnly = serviceList.filter((care) => care.group === 'care');
+    const marketingOnly = serviceList.filter((plan) => plan.group === 'marketing');
     buildCards(servicesOnly, servicesBox, 'h3');
     buildCards(careOnly, careBox, 'h4');
+    if (marketingBox) buildCards(marketingOnly, marketingBox, 'h4');
  }
 
  function initProjectTypes () {
